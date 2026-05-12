@@ -3,9 +3,7 @@ public/
 resources/_gen/
 .hugo_build.lock
 
-# Cloudflare / Wrangler
-.wrangler/
-.dev.vars
+# Node / tooling
 node_modules/
 
 # Editor / OS

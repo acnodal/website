@@ -1,4 +1,4 @@
-baseURL = "https://www.acnodal.io/"
+baseURL = "https://acnodal.io/"
 languageCode = "en-us"
 title = "Acnodal — Open Source Kubernetes Networking"
 

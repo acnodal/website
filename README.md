@@ -1,9 +1,8 @@
 # acnodal.io
 
-Source for the Acnodal website (https://www.acnodal.io).
+Source for the Acnodal website (https://acnodal.io).
 
-Static site built with [Hugo](https://gohugo.io), deployed to Cloudflare Workers
-via the Static Assets binding.
+Static site built with [Hugo](https://gohugo.io), deployed to GitHub Pages.
 
 ## Local development
 
@@ -21,30 +20,21 @@ run `hugo server --environment production`.
 hugo --minify --gc
 ```
 
-Output lands in `public/`. Page weight should be well under 100 KB.
+Output lands in `public/`. Page weight is well under 100 KB.
 
 ## Deploy
 
-Pushes to `main` trigger `.github/workflows/deploy.yml`, which builds and runs
-`wrangler deploy`. Requires two repo secrets:
+Pushes to `main` trigger `.github/workflows/deploy.yml`, which builds the site
+and publishes it to GitHub Pages via `actions/deploy-pages@v4`. No secrets are
+needed — GitHub Pages auth is handled by the `id-token` permission.
 
-- `CLOUDFLARE_API_TOKEN` — token with *Workers Scripts: Edit* permission.
-- `CLOUDFLARE_ACCOUNT_ID` — the Cloudflare account ID.
-
-The Worker is named `acnodal-website` (see `wrangler.toml`). Custom domain is
-attached via the Cloudflare dashboard.
-
-For manual deploys from a developer machine:
-
-```sh
-hugo --minify --gc
-npx wrangler deploy
-```
+Custom domain `acnodal.io` is preserved across deploys by `static/CNAME` (Hugo
+copies this to `public/CNAME` at build time).
 
 ## Layout
 
 ```
-hugo.toml                       site config
+hugo.toml                       site config (baseURL, GA ID, params)
 content/_index.md               front-matter only
 layouts/
   _default/baseof.html          page skeleton
@@ -52,7 +42,23 @@ layouts/
   404.html
   partials/                     head, analytics, etc.
 assets/css/main.css             handwritten CSS (piped + fingerprinted)
-static/images/                  brand assets, favicons
-wrangler.toml                   Cloudflare Workers config
+static/
+  images/                       brand assets, favicons
+  CNAME                         GitHub Pages custom-domain marker
 .github/workflows/deploy.yml    CI deploy on push to main
 ```
+
+## DNS
+
+DNS for `acnodal.io` is at Google Cloud DNS. Records:
+
+| Record | Type  | Value                                      |
+| ------ | ----- | ------------------------------------------ |
+| `@`    | A     | `185.199.108.153`                          |
+| `@`    | A     | `185.199.109.153`                          |
+| `@`    | A     | `185.199.110.153`                          |
+| `@`    | A     | `185.199.111.153`                          |
+| `www`  | CNAME | `acnodal.github.io.`                       |
+
+GitHub Pages auto-redirects `www.acnodal.io` → `acnodal.io` and provisions a
+Let's Encrypt certificate once DNS points correctly.
