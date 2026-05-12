@@ -1,0 +1,21 @@
+baseURL = "https://www.acnodal.io/"
+languageCode = "en-us"
+title = "Acnodal — Open Source Kubernetes Networking"
+
+# This site has no categories, tags, or sections — disable taxonomy/term
+# pages so Hugo doesn't ask for layouts that don't exist.
+disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
+
+[params]
+  description = "Acnodal builds open source Kubernetes networking. We're the team behind PureLB."
+  ga4_id = "G-KYNC7GE2MQ"
+  contact_email = "contact@acnodal.io"
+  slack_url = "https://kubernetes.slack.com/archives/C01BCB7U031"
+  blog_url = "https://medium.com/thermokline"
+  purelb_docs = "https://purelb.io"
+  purelb_source = "https://github.com/purelb/purelb"
+  epic_docs = "https://www.epic-gateway.org/"
+  epic_source = "https://github.com/epic-gateway"
+
+[minify]
+  minifyOutput = true

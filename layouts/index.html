@@ -1,0 +1,107 @@
+{{ define "main" }}
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="/" aria-label="Acnodal home">
+      <img src="/images/acnodal-white.png" alt="Acnodal">
+    </a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="{{ site.Params.slack_url }}" rel="noopener">Slack</a></li>
+        <li><a href="{{ site.Params.blog_url }}" rel="noopener">Blog</a></li>
+        <li><a href="mailto:{{ site.Params.contact_email }}">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <span class="kicker">Kubernetes Networking</span>
+      <h1>Networking infrastructure for Kubernetes</h1>
+      <p class="lede">
+        Acnodal is the team behind <strong>PureLB</strong> — the Service LoadBalancer
+        controller for on-prem and bare-metal clusters that works the way Linux
+        already does.
+      </p>
+    </div>
+  </section>
+
+  <section class="product">
+    <div class="container">
+      <div class="card">
+        <img class="card-logo" src="/images/purelb.png" alt="PureLB logo" width="96" height="96">
+        <div class="card-body">
+          <h2>PureLB</h2>
+          <p>
+            A Kubernetes Service LoadBalancer for on-prem and bare-metal clusters
+            that works across both local (same-subnet) and routed (BGP) network
+            topologies — built on the host's standard Linux networking with no
+            overlays or custom data plane.
+          </p>
+          <ul class="features" aria-label="PureLB features">
+            <li>Dual-stack IPv4/IPv6</li>
+            <li>Integrated BGP</li>
+            <li>Multi-subnet local addresses</li>
+            <li>Netbox IPAM</li>
+            <li>CRD-based config</li>
+            <li>Prometheus metrics</li>
+            <li>kubectl plugin</li>
+          </ul>
+          <p class="card-actions">
+            <a class="btn btn-primary" href="{{ site.Params.purelb_docs }}" rel="noopener">Documentation</a>
+            <a class="btn" href="{{ site.Params.purelb_source }}" rel="noopener">Source &nbsp;&rarr;</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="container">
+      <div class="about-grid">
+        <h2>About Acnodal</h2>
+        <div>
+          <p>
+            We build open source networking infrastructure for Kubernetes. Our
+            focus is the boundary where clusters meet the rest of the network —
+            load balancing, BGP, IP address management — using standard Linux
+            primitives rather than parallel data planes.
+          </p>
+          <p>
+            In addition to PureLB, we previously built
+            <a href="{{ site.Params.epic_docs }}" rel="noopener">EPIC</a>,
+            a multi-tenant, multi-cloud, multi-cluster external API gateway
+            powered by Envoy with Gateway API controllers
+            (<a href="{{ site.Params.epic_source }}" rel="noopener">source</a>).
+            We also have experience with upstream projects across the
+            cloud-native networking stack including <strong>Envoy</strong>,
+            <strong>GoBGP</strong>, <strong>Gateway API</strong>, and
+            <strong>external-dns</strong>.
+          </p>
+          <p>
+            Beyond our open source work, we consult on Kubernetes networking —
+            architecture, BGP design, integration, and troubleshooting — and
+            provide production support, deployment assistance, and custom
+            development for teams running PureLB. Reach us at
+            <a href="mailto:{{ site.Params.contact_email }}">{{ site.Params.contact_email }}</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>
+      <a href="mailto:{{ site.Params.contact_email }}">{{ site.Params.contact_email }}</a>
+      &nbsp;&middot;&nbsp;
+      <a href="{{ site.Params.slack_url }}" rel="noopener">Slack</a>
+      &nbsp;&middot;&nbsp;
+      <a href="{{ site.Params.blog_url }}" rel="noopener">Blog</a>
+    </p>
+    <p class="copyright">&copy; {{ now.Format "2006" }} Acnodal, Inc.</p>
+  </div>
+</footer>
+{{ end }}

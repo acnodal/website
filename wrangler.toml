@@ -1,0 +1,10 @@
+name = "acnodal-website"
+compatibility_date = "2026-05-01"
+
+[assets]
+directory = "./public"
+not_found_handling = "404-page"
+
+# Custom domain (acnodal.io / www.acnodal.io) attached via the Cloudflare
+# dashboard once the worker is verified. Add a [[routes]] block here later
+# if you'd prefer routes managed in this file.
